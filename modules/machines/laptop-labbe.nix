@@ -37,6 +37,14 @@ in
       {
         home.packages = [ inputs.system-manager.packages.${system}.default ];
       }
+      {
+        # The binary cache of the work CI. Home-manager merges these lines with the nix.conf of
+        # the ubuntu module.
+        xdg.configFile."nix/nix.conf".text = ''
+          extra-substituters = http://reflex-lab-2:8080/reflex-ci
+          extra-trusted-public-keys = reflex-ci:+oYIqfbOuinFn/QcFJvnZqrXzO7m9mENe5ndQFf+dMA=
+        '';
+      }
     ];
   };
 

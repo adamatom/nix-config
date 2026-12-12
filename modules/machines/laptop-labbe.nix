@@ -24,11 +24,13 @@ in
       config.flake.modules.homeManager.neovim
       config.flake.modules.homeManager.dev
       config.flake.modules.homeManager.desktop-apps
+      config.flake.modules.homeManager.drawio
       config.flake.modules.homeManager.fonts
       config.flake.modules.homeManager.spellchecking
       config.flake.modules.homeManager.firefox
       config.flake.modules.homeManager.ghostty
       config.flake.modules.homeManager.gnome
+      config.flake.modules.homeManager.ignore-lid
       config.flake.modules.homeManager.nixgl
       config.flake.modules.homeManager.slack
       config.flake.modules.homeManager.ubuntu

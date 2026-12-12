@@ -15,6 +15,7 @@
           font-family-italic = "AdamataMonoLiga Nerd Font";
           font-family-bold-italic = "AdamataMonoLiga Nerd Font";
           scrollback-limit = 1000000;
+          keybind = "ctrl+enter=unbind";
           env = "LOADED_CONF=yes";
         };
       };

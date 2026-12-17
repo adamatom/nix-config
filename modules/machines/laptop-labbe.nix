@@ -39,14 +39,6 @@ in
       {
         home.packages = [ inputs.system-manager.packages.${system}.default ];
       }
-      {
-        # The binary cache of the work CI. Home-manager merges these lines with the nix.conf of
-        # the ubuntu module.
-        xdg.configFile."nix/nix.conf".text = ''
-          extra-substituters = http://reflex-lab-2:8080/reflex-ci
-          extra-trusted-public-keys = reflex-ci:+oYIqfbOuinFn/QcFJvnZqrXzO7m9mENe5ndQFf+dMA=
-        '';
-      }
     ];
   };
 
@@ -56,6 +48,18 @@ in
       {
         nixpkgs.hostPlatform = system;
         nixpkgs.config = nixpkgsSettings.config;
+      }
+      {
+        # Local Nix settings. The nix.conf of the Determinate installer includes this file.
+        # The caches are the numtide cache and the binary cache of the work CI.
+        # filter-syscalls is off for builds that set setuid bits in the sandbox, such as Buildroot.
+        environment.etc."nix/nix.custom.conf".text = ''
+          trusted-users = root adam
+          extra-substituters = http://reflex-lab-2:8080/reflex-ci https://cache.numtide.com
+          extra-trusted-public-keys = reflex-ci:+oYIqfbOuinFn/QcFJvnZqrXzO7m9mENe5ndQFf+dMA= niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g=
+          extra-platforms = aarch64-linux
+          filter-syscalls = false
+        '';
       }
       config.flake.modules.systemManager.mullvad
       config.flake.modules.systemManager.outlook-pwa

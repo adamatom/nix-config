@@ -25,6 +25,8 @@
         extra-trusted-public-keys = [
           "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
         ];
+        # Off for builds that set setuid bits in the sandbox, such as Buildroot.
+        filter-syscalls = false;
       };
 
       # Install simpler programs/binaries

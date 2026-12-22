@@ -244,6 +244,8 @@ setopt multios # perform implicit tees or cats when multiple redirections are at
 
 # aliases -----------------------------------------------------------------------------------------
 
+# Keep the work account as the default in dev shells that provide their own claude.
+alias claude='claude-work'
 alias ssh="TERM=xterm-256color ssh"
 alias ls="ls -lA --color=always --group-directories-first"
 alias lsd="ls -lAtr --color=always --group-directories-first"

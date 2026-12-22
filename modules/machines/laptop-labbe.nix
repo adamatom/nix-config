@@ -63,6 +63,7 @@ in
       }
       config.flake.modules.systemManager.mullvad
       config.flake.modules.systemManager.outlook-pwa
+      config.flake.modules.systemManager.wifi-hotspot
     ];
   };
 }
